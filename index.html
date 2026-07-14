@@ -1,0 +1,2238 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BTCLAND VIETNAM | Phiếu tạm tính Vinhomes Saigon Park</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+      :root {
+        --bg: #f5f8f5;
+        --card: #fff;
+        --ink: #143126;
+        --muted: #61736a;
+        --line: #dce9e2;
+        --green: #0e6b42;
+        --green2: #0a4d31;
+        --soft: #eef7f1;
+        --shadow: 0 18px 52px rgba(20, 60, 40, 0.1);
+        --radius: 22px;
+        --red: #b42318;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: var(--ink);
+        background: linear-gradient(180deg, #fff 0%, var(--bg) 50%, #fff 100%);
+        line-height: 1.55;
+      }
+      .container {
+        width: min(1420px, calc(100% - 30px));
+        margin: auto;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.94);
+        border-bottom: 1px solid var(--line);
+        backdrop-filter: blur(14px);
+      }
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        padding: 13px 0;
+      }
+      .brand {
+        display: flex;
+        gap: 13px;
+        align-items: center;
+      }
+      .logo {
+        width: 56px;
+        height: 56px;
+        border-radius: 17px;
+        background: linear-gradient(135deg, var(--green), var(--green2));
+        color: #fff;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        font-weight: 800;
+        font-size: 12px;
+        line-height: 1.05;
+        letter-spacing: 0.05em;
+        box-shadow: 0 10px 24px rgba(10, 77, 49, 0.22);
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 18px;
+      }
+      .brand p {
+        margin: 3px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .pills {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .pill {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 8px 12px;
+        color: var(--muted);
+        font-size: 13px;
+        background: #fff;
+      }
+      .hero {
+        padding: 32px 0 18px;
+      }
+      .heroGrid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 22px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+      .heroText {
+        padding: 30px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 999px;
+        background: var(--soft);
+        color: var(--green2);
+        padding: 8px 12px;
+        font-weight: 700;
+        font-size: 13px;
+        margin-bottom: 14px;
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--green);
+      }
+      h2 {
+        font-size: clamp(32px, 4.8vw, 56px);
+        line-height: 1.02;
+        letter-spacing: -0.04em;
+        margin: 0;
+      }
+      .lead {
+        margin: 17px 0 0;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.72;
+      }
+      .heroPanel {
+        padding: 28px;
+        color: #fff;
+        min-height: 360px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background:
+          radial-gradient(
+            circle at 20% 0,
+            rgba(215, 180, 106, 0.25),
+            transparent 18rem
+          ),
+          linear-gradient(145deg, #06291c, #0b7f5f 55%, #113626);
+      }
+      .heroPanel h3 {
+        margin: 0;
+        font-size: 32px;
+        line-height: 1.12;
+      }
+      .heroPanel p {
+        color: rgba(255, 255, 255, 0.82);
+      }
+      .heroStats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .heroStats div {
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 16px;
+        padding: 13px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .heroStats b {
+        display: block;
+        color: #f6d78e;
+        font-size: 22px;
+      }
+      .heroStats span {
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 12px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 430px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+        margin-top: 28px;
+      }
+      .inputPanel {
+        position: sticky;
+        top: 92px;
+      }
+      .panelPad,
+      .tableCard {
+        padding: 20px;
+      }
+      .inputBox {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 14px;
+        margin-bottom: 16px;
+        background: linear-gradient(180deg, #fff, #f7fcf9);
+      }
+      .inputBox h4 {
+        margin: 0 0 6px;
+        color: var(--green2);
+        font-size: 16px;
+      }
+      .inputBox p,
+      .tableCard p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .field {
+        margin-bottom: 14px;
+      }
+      .field label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+      .field input,
+      .field select {
+        width: 100%;
+        height: 58px;
+        border: 1px solid #c8d9cd;
+        border-radius: 16px;
+        background: #fbfffc;
+        color: var(--ink);
+        font:
+          600 16px "Segoe UI",
+          Arial,
+          sans-serif;
+        padding: 0 18px;
+        outline: none;
+      }
+      .field select {
+        appearance: none;
+        padding-right: 50px;
+        background-image: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6 9L12 15L18 9' stroke='%23083f2b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 20px center;
+      }
+      .field input::placeholder {
+        color: #9bb0a3;
+        font-weight: 500;
+      }
+      .field input:focus,
+      .field select:focus {
+        border-color: var(--green);
+        box-shadow: 0 0 0 4px rgba(14, 107, 66, 0.1);
+      }
+      .twoCols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .actions {
+        display: flex;
+        gap: 11px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .btn {
+        border: 0;
+        border-radius: 15px;
+        padding: 13px 17px;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        transition: 0.16s;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .primary {
+        background: linear-gradient(135deg, var(--green), var(--green2));
+        color: #fff;
+        box-shadow: 0 16px 30px rgba(14, 107, 66, 0.23);
+      }
+      .ghost {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .error {
+        display: none;
+        color: var(--red);
+        font-weight: 700;
+        font-size: 13px;
+        margin-top: 8px;
+      }
+      .defaultGrid,
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .defaultItem,
+      .kpi,
+      .mini {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #fbfffc;
+        padding: 10px 12px;
+      }
+      .defaultItem span,
+      .kpi span,
+      .mini span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+      .defaultItem b,
+      .kpi b,
+      .mini b {
+        display: block;
+        color: var(--ink);
+        font-size: 14px;
+      }
+      .results {
+        display: grid;
+        gap: 18px;
+      }
+      .kpis {
+        grid-template-columns: repeat(4, 1fr);
+        margin-bottom: 0;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tab {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 9px 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .tab.active {
+        background: var(--green);
+        color: #fff;
+      }
+      .tableCard h4 {
+        margin: 0 0 5px;
+        font-size: 19px;
+      }
+      .groupTitle {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .groupTitle h3 {
+        margin: 0;
+        font-size: 24px;
+      }
+      .groupTitle span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .tableWrap {
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        min-width: 880px;
+      }
+      th,
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 9px 10px;
+        font-size: 13px;
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #eff7f2;
+        color: #244332;
+        font-weight: 700;
+      }
+      td.money,
+      th.money {
+        text-align: right;
+        white-space: nowrap;
+      }
+      .good {
+        font-weight: 700;
+        color: var(--green2);
+      }
+      .bad {
+        font-weight: 700;
+        color: var(--red);
+      }
+      .note {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .miniGrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      footer {
+        margin-top: 36px;
+        background: #08140d;
+        color: #dceee4;
+        padding: 30px 0;
+      }
+      .footerGrid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 18px;
+      }
+      footer p {
+        color: #a7c1b2;
+        margin: 8px 0 0;
+      }
+      .footerContact {
+        display: grid;
+        gap: 7px;
+      }
+
+      #leadModal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+      }
+      #leadModal.show {
+        display: block;
+      }
+      .modalBackdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(8, 20, 13, 0.58);
+        backdrop-filter: blur(8px);
+      }
+      .modalBox {
+        position: relative;
+        width: min(540px, calc(100% - 28px));
+        margin: 7vh auto 0;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        box-shadow: 0 24px 70px rgba(8, 20, 13, 0.25);
+        padding: 24px;
+        z-index: 2;
+      }
+      .modalBox h3 {
+        margin: 0 0 8px;
+        color: var(--green2);
+        font-size: 26px;
+        line-height: 1.15;
+      }
+      .modalBox p {
+        margin: 0 0 18px;
+        color: var(--muted);
+      }
+      .modalClose {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 38px;
+        height: 38px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--ink);
+        font-size: 24px;
+        cursor: pointer;
+      }
+      .modalBox .btn {
+        width: 100%;
+        margin-top: 10px;
+      }
+      @media (max-width: 1180px) {
+        .heroGrid,
+        .layout,
+        .footerGrid {
+          grid-template-columns: 1fr;
+        }
+        .inputPanel {
+          position: relative;
+          top: auto;
+        }
+        .pills {
+          display: none;
+        }
+        .kpis {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 680px) {
+        .container {
+          width: calc(100% - 20px);
+        }
+        .heroText,
+        .panelPad,
+        .tableCard {
+          padding: 16px;
+        }
+        .twoCols,
+        .defaultGrid,
+        .kpis,
+        .miniGrid {
+          grid-template-columns: 1fr;
+        }
+        table {
+          min-width: 760px;
+        }
+      }
+
+      .fieldHint {
+        margin-top: 7px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .sectionBadge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 6px 10px;
+        background: var(--soft);
+        color: var(--green2);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.65;
+        transform: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <div class="brand">
+          <div class="logo">BTC<br />LAND</div>
+          <div>
+            <h1>BTCLAND VIETNAM</h1>
+            <p>Phiếu tạm tính Vinhomes Saigon Park</p>
+          </div>
+        </div>
+        <div class="pills">
+          <span class="pill">Hotline: 0356.99.01.99</span>
+          <span class="pill">Email: btclandvn1@gmail.com</span>
+          <span class="pill">Số 37, Đường 37, KĐT Vạn Phúc</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container heroGrid">
+        <div class="card heroText">
+          <div class="eyebrow">
+            <span class="dot"></span> Vinhomes Saigon Park · Phiếu tạm tính
+          </div>
+          <h2>Giá trị sản phẩm và tiến độ thanh toán</h2>
+          <p class="lead">
+            Nhập dữ liệu theo sheet NHẬP LIỆU. Hệ thống tự đối chiếu 5 phương án
+            thanh toán từ các sheet V70-30th, V70 18th - 24th và CHUẨN + SỚM,
+            sau đó lập phiếu PDF đầy đủ để gửi khách hàng.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#report">Xem phiếu tạm tính</a>
+            <button class="btn ghost" id="topPdfBtn" type="button">
+              Xuất PDF đầy đủ
+            </button>
+          </div>
+        </div>
+
+        <div class="card heroPanel">
+          <div>
+            <div
+              class="eyebrow"
+              style="background: rgba(255, 255, 255, 0.12); color: #fff"
+            >
+              <span class="dot" style="background: #f6d78e"></span> Công thức từ
+              3 sheet
+            </div>
+            <h3>So sánh 5 phương án trong một phiếu</h3>
+            <p>
+              Thanh toán chuẩn, thanh toán sớm và vay hỗ trợ lãi suất 70% theo
+              18 tháng, 24 tháng hoặc 30 tháng. Các khoản đất, xây dựng, VAT và
+              kinh phí bảo trì được tách rõ theo bảng mẫu.
+            </p>
+          </div>
+          <div class="heroStats">
+            <div><b>3 sheet</b><span>Nguồn công thức chính</span></div>
+            <div><b>5 PTTT</b><span>Chuẩn / Sớm / Vay 70%</span></div>
+            <div><b>PDF</b><span>So sánh và lịch chi tiết</span></div>
+            <div><b>EmailJS</b><span>Gửi lead trước khi xuất</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="container layout" id="report">
+      <aside class="card inputPanel">
+        <div class="panelPad">
+          <div class="inputBox">
+            <h4>Thông tin hiển thị trên PDF</h4>
+            <p>Dùng để cá nhân hóa phiếu gửi khách hàng.</p>
+            <div class="field">
+              <label>Tên khách hàng</label>
+              <input
+                id="customerName"
+                placeholder="Nhập tên khách hàng"
+                autocomplete="off"
+              />
+            </div>
+            <div class="field">
+              <label>Tên chuyên viên tư vấn</label>
+              <input
+                id="staffName"
+                placeholder="Nhập tên chuyên viên tư vấn"
+                autocomplete="off"
+              />
+            </div>
+            <div class="field">
+              <label>Số điện thoại chuyên viên</label>
+              <input
+                id="staffPhone"
+                placeholder="Nhập số điện thoại tư vấn"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="inputBox">
+            <h4>Thông tin nhập theo bảng Excel</h4>
+            <p>Các trường dưới đây tương ứng với sheet NHẬP LIỆU.</p>
+
+            <div class="field">
+              <label>Mã sản phẩm</label>
+              <input
+                id="unitCode"
+                placeholder="Ví dụ: AS55-14"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field">
+              <label>Loại sản phẩm</label>
+              <input
+                id="productType"
+                placeholder="Ví dụ: LK"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field">
+              <label>Khách hàng VinClub</label>
+              <select id="vinclub">
+                <option value="none">Không áp dụng</option>
+                <option value="gold">Gold</option>
+                <option value="platinum">Platinum</option>
+                <option value="diamond">Diamond</option>
+              </select>
+            </div>
+
+            <div class="twoCols">
+              <div class="field">
+                <label>Diện tích đất (m²)</label>
+                <input
+                  id="landArea"
+                  inputmode="decimal"
+                  placeholder="Ví dụ: 80"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="field">
+                <label>Tổng diện tích sàn xây dựng (m²)</label>
+                <input
+                  id="buildArea"
+                  inputmode="decimal"
+                  placeholder="Ví dụ: 150,4"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Giá bán chưa gồm VAT & KPBT</label>
+              <input
+                class="moneyInput"
+                id="grossBefore"
+                inputmode="numeric"
+                placeholder="Ví dụ: 7.306.006.772"
+                autocomplete="off"
+              />
+              <div class="fieldHint">
+                Nhập giá trị đang áp dụng cho phương án vay hỗ trợ lãi suất 30
+                tháng.
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Kinh phí bảo trì</label>
+              <input
+                class="moneyInput"
+                id="maintenanceFee"
+                inputmode="numeric"
+                placeholder="Ví dụ: 36.530.034"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="inputBox">
+            <h4>Thông số mặc định / có thể điều chỉnh</h4>
+            <p>Các thông số được áp dụng đồng nhất cho 5 phương án.</p>
+
+            <div class="defaultGrid">
+              <div class="defaultItem">
+                <span>Đơn giá xây dựng</span><b>8.500.000 đồng/m²</b>
+              </div>
+              <div class="defaultItem">
+                <span>Giảm trừ VAT đất</span><b>9.740.326 đồng/m²</b>
+              </div>
+              <div class="defaultItem">
+                <span>Đặt cọc lần đầu</span><b>300.000.000 đồng</b>
+              </div>
+              <div class="defaultItem">
+                <span>Quốc tịch khách</span><b>Việt Nam</b>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Từ chối bảo lãnh ngân hàng</label>
+              <select id="blnh">
+                <option value="yes">Có áp dụng 0,5%</option>
+                <option value="no">Không áp dụng</option>
+              </select>
+            </div>
+
+            <div class="twoCols">
+              <div class="field">
+                <label>Ngày ký thỏa thuận ký quỹ</label>
+                <input id="depositDate" type="date" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label>Ngày ký HĐMB dự kiến</label>
+                <input id="contractDate" type="date" autocomplete="off" />
+              </div>
+            </div>
+            <div class="fieldHint">
+              Nếu để trống, hệ thống dùng ngày hiện tại và ngày HĐMB sau đó 15
+              ngày.
+            </div>
+          </div>
+
+          <div id="inputError" class="error"></div>
+
+          <div class="miniGrid">
+            <div class="mini">
+              <span>Mã sản phẩm</span><b id="miniCode">—</b>
+            </div>
+            <div class="mini"><span>Số phương án</span><b>5 phương án</b></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="sidePdfBtn" type="button">
+              Xuất PDF đầy đủ
+            </button>
+            <button class="btn ghost" id="resetBtn" type="button">
+              Xóa thông tin nhập
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <section class="results">
+        <div class="tabs" id="tabs"></div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <span>Tổng giá trước chính sách</span><b id="kpiBefore">—</b>
+          </div>
+          <div class="kpi">
+            <span>Tổng theo phương án đang chọn</span><b id="kpiAfter">—</b>
+          </div>
+          <div class="kpi">
+            <span>Phương án thấp nhất</span><b id="kpiBest">—</b>
+          </div>
+          <div class="kpi">
+            <span>Tiết kiệm so với chuẩn</span><b id="kpiDiff">—</b>
+          </div>
+        </div>
+
+        <div id="sheetContainer"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footerGrid">
+        <div>
+          <h3 style="margin: 0">BTCLAND VIETNAM</h3>
+          <p>
+            Phiếu tạm tính dùng để Quý Anh/Chị tham khảo giá trị sản phẩm và
+            tiến độ thanh toán dự kiến; số liệu cần đối chiếu với chính sách bán
+            hàng chính thức tại thời điểm giao dịch.
+          </p>
+        </div>
+        <div class="footerContact">
+          <strong>Thông tin liên hệ</strong>
+          <span>Hotline: 0356.99.01.99</span>
+          <span>Email: btclandvn1@gmail.com</span>
+          <span>Địa chỉ: Số 37, Đường 37, KĐT Vạn Phúc</span>
+        </div>
+      </div>
+    </footer>
+
+    <div id="leadModal" aria-hidden="true">
+      <div class="modalBackdrop"></div>
+      <div
+        class="modalBox"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="leadModalTitle"
+      >
+        <button class="modalClose" id="closeLeadModal" type="button">×</button>
+        <h3 id="leadModalTitle">Đăng ký nhận phiếu tạm tính</h3>
+        <p>
+          Quý Anh/Chị vui lòng để lại thông tin để BTCLAND hỗ trợ tư vấn và xuất
+          phiếu PDF.
+        </p>
+        <form id="leadForm">
+          <div class="field">
+            <label>Họ & Tên</label>
+            <input
+              id="leadName"
+              placeholder="Nhập họ và tên"
+              autocomplete="off"
+            />
+          </div>
+          <div class="field">
+            <label>Số điện thoại</label>
+            <input
+              id="leadPhone"
+              placeholder="Nhập số điện thoại"
+              autocomplete="off"
+            />
+          </div>
+          <div class="field">
+            <label>Địa chỉ email</label>
+            <input id="leadEmail" placeholder="Nhập email" autocomplete="off" />
+          </div>
+          <div id="leadError" class="error" style="display: none"></div>
+          <button class="btn primary" id="leadSubmitBtn" type="submit">
+            Đăng ký và xuất PDF
+          </button>
+          <button class="btn ghost" id="cancelLeadModal" type="button">
+            Hủy
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      const EMAILJS_PUBLIC_KEY = "lI9Dr5GC6X1HbKuG9";
+      const EMAILJS_SERVICE_ID = "service_1osyjrj";
+      const EMAILJS_TEMPLATE_ID = "template_3ljw2zu";
+      const EMAIL_TO = "hoangphibtcland@gmail.com";
+
+      if (window.emailjs && !EMAILJS_PUBLIC_KEY.startsWith("YOUR_")) {
+        emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+      }
+
+      const VAT_RATE = 0.1;
+      const VAT_DEDUCT_UNIT = 9740326;
+      const CONSTRUCTION_UNIT_PRICE = 8500000;
+      const DEPOSIT_AMOUNT = 300000000;
+      const BLNH_RATE = 0.005;
+
+      const moneyFmt = new Intl.NumberFormat("vi-VN", {
+        style: "currency",
+        currency: "VND",
+        maximumFractionDigits: 0,
+      });
+      const numFmt = new Intl.NumberFormat("vi-VN");
+
+      const VIN_RATES = {
+        none: 0,
+        gold: 0.0015,
+        platinum: 0.002,
+        diamond: 0.0025,
+      };
+      const VIN_LABELS = {
+        none: "Không áp dụng",
+        gold: "Gold",
+        platinum: "Platinum",
+        diamond: "Diamond",
+      };
+
+      const PLANS = [
+        {
+          key: "standard",
+          label: "Thanh toán chuẩn",
+          short: "Chuẩn",
+          rate: 0.02,
+          type: "standard",
+        },
+        {
+          key: "early",
+          label: "Thanh toán sớm",
+          short: "Sớm",
+          rate: 0.18,
+          type: "early",
+        },
+        {
+          key: "loan18",
+          label: "Vay hỗ trợ lãi suất 70% - 18 tháng",
+          short: "Vay 18T",
+          rate: 0.08,
+          type: "loan",
+        },
+        {
+          key: "loan24",
+          label: "Vay hỗ trợ lãi suất 70% - 24 tháng",
+          short: "Vay 24T",
+          rate: 0.04,
+          type: "loan",
+        },
+        {
+          key: "loan30",
+          label: "Vay hỗ trợ lãi suất 70% - 30 tháng",
+          short: "Vay 30T",
+          rate: 0,
+          type: "loan",
+        },
+      ];
+
+      let activePlan = "standard";
+
+      function onlyDigits(value) {
+        return String(value || "").replace(/[^0-9]/g, "");
+      }
+
+      function parseMoney(value) {
+        return Number(onlyDigits(value)) || 0;
+      }
+
+      function parseDecimal(value) {
+        const normalized = String(value || "")
+          .trim()
+          .replace(/\s/g, "")
+          .replace(",", ".")
+          .replace(/[^0-9.]/g, "");
+        return Number(normalized) || 0;
+      }
+
+      function formatMoneyInput(element) {
+        const raw = onlyDigits(element.value);
+        element.value = raw ? numFmt.format(Number(raw)) : "";
+      }
+
+      function money(value) {
+        return Number.isFinite(value)
+          ? moneyFmt.format(Math.round(value))
+          : "—";
+      }
+
+      function pct(value) {
+        return Number.isFinite(value)
+          ? `${String(Math.round(value * 10000) / 100).replace(".", ",")}%`
+          : "—";
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function addDays(date, days) {
+        const result = new Date(date.getTime());
+        result.setDate(result.getDate() + days);
+        return result;
+      }
+
+      function readDate(id, fallback) {
+        const value = $(id).value;
+        if (value) {
+          const parsed = new Date(`${value}T00:00:00`);
+          if (!Number.isNaN(parsed.getTime())) return parsed;
+        }
+        return fallback;
+      }
+
+      function dateStr(date) {
+        return date instanceof Date && !Number.isNaN(date.getTime())
+          ? date.toLocaleDateString("vi-VN")
+          : "Theo thông báo";
+      }
+
+      function fileSafeName(value) {
+        return String(value || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d")
+          .replace(/Đ/g, "D")
+          .replace(/[^a-zA-Z0-9_-]+/g, "_")
+          .replace(/^_+|_+$/g, "");
+      }
+
+      function inputData() {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const depositDate = readDate("depositDate", today);
+        const contractDate = readDate("contractDate", addDays(depositDate, 15));
+        const vinChoice = $("vinclub").value;
+        const landArea = parseDecimal($("landArea").value);
+        const buildArea = parseDecimal($("buildArea").value);
+        const grossBefore = parseMoney($("grossBefore").value);
+        const maintenanceFee = parseMoney($("maintenanceFee").value);
+        const constructionBefore = buildArea * CONSTRUCTION_UNIT_PRICE;
+        const totalVatOriginal =
+          VAT_RATE * (grossBefore - landArea * VAT_DEDUCT_UNIT);
+        const constructionVat = constructionBefore * VAT_RATE;
+        const landBefore = grossBefore - constructionBefore;
+        const landVatOriginal = totalVatOriginal - constructionVat;
+        const constructionInclVat = constructionBefore + constructionVat;
+        const constructionTotal = constructionInclVat + maintenanceFee;
+        const landInclVatOriginal = landBefore + landVatOriginal;
+        const totalOriginal = grossBefore + totalVatOriginal + maintenanceFee;
+
+        return {
+          unitCode: $("unitCode").value.trim() || "—",
+          productType: $("productType").value.trim(),
+          customer: $("customerName").value.trim() || "Quý Anh/Chị khách hàng",
+          staff: $("staffName").value.trim() || "Chuyên viên tư vấn BTCLAND",
+          phone: $("staffPhone").value.trim() || "0356.99.01.99",
+          nationality: "Việt Nam",
+          vinChoice,
+          vinRate: VIN_RATES[vinChoice] || 0,
+          vinLabel: VIN_LABELS[vinChoice] || "Không áp dụng",
+          blnh: $("blnh").value === "yes",
+          landArea,
+          buildArea,
+          grossBefore,
+          maintenanceFee,
+          constructionBefore,
+          totalVatOriginal,
+          constructionVat,
+          landBefore,
+          landVatOriginal,
+          constructionInclVat,
+          constructionTotal,
+          landInclVatOriginal,
+          totalOriginal,
+          depositDate,
+          contractDate,
+        };
+      }
+
+      function validationMessage(input) {
+        if (!input.productType) return "Vui lòng nhập Loại sản phẩm.";
+        if (!(input.landArea > 0)) return "Vui lòng nhập Diện tích đất hợp lệ.";
+        if (!(input.buildArea > 0))
+          return "Vui lòng nhập Tổng diện tích sàn xây dựng hợp lệ.";
+        if (!(input.grossBefore > 0))
+          return "Vui lòng nhập Giá bán chưa gồm VAT & KPBT.";
+        if (!(input.maintenanceFee > 0))
+          return "Vui lòng nhập Kinh phí bảo trì hợp lệ.";
+        if (!(input.landBefore > 0)) {
+          return "Giá bán chưa gồm VAT & KPBT phải lớn hơn giá trị xây dựng được tính từ diện tích sàn.";
+        }
+        if (!(input.landVatOriginal >= 0)) {
+          return "Dữ liệu hiện tại làm VAT phần đất bị âm. Vui lòng kiểm tra lại diện tích đất hoặc giá bán.";
+        }
+        return "";
+      }
+
+      function makeRow(
+        phase,
+        milestone,
+        date,
+        rate,
+        description,
+        amounts = {},
+      ) {
+        const customer = amounts.customer || 0;
+        const bank = amounts.bank || 0;
+        const construction = amounts.construction || 0;
+        return {
+          phase,
+          milestone,
+          date,
+          rate,
+          description,
+          customer,
+          bank,
+          construction,
+          total: customer + bank + construction,
+        };
+      }
+
+      function constructionSchedule(input, startDate, startNumber) {
+        const base = input.constructionInclVat;
+        return [
+          makeRow(
+            `Lần ${startNumber}`,
+            "Bắt đầu tiến độ thanh toán phần xây dựng",
+            startDate,
+            "10%",
+            "Thanh toán giá trị xây dựng gồm VAT",
+            { construction: base * 0.1 },
+          ),
+          makeRow(
+            "",
+            "Khoản đảm bảo thực hiện HĐMB phần xây dựng",
+            null,
+            "5%",
+            "Theo giá trị xây dựng chưa VAT",
+            { construction: input.constructionBefore * 0.05 },
+          ),
+          makeRow(
+            `Lần ${startNumber + 1}`,
+            "Sau mốc bắt đầu 15 ngày",
+            addDays(startDate, 15),
+            "15%",
+            "Thanh toán giá trị xây dựng gồm VAT",
+            { construction: base * 0.15 },
+          ),
+          makeRow(
+            `Lần ${startNumber + 2}`,
+            "Sau mốc bắt đầu 60 ngày",
+            addDays(startDate, 60),
+            "15%",
+            "Thanh toán giá trị xây dựng gồm VAT",
+            { construction: base * 0.15 },
+          ),
+          makeRow(
+            `Lần ${startNumber + 3}`,
+            "Sau mốc bắt đầu 120 ngày",
+            addDays(startDate, 120),
+            "15%",
+            "Thanh toán giá trị xây dựng gồm VAT",
+            { construction: base * 0.15 },
+          ),
+          makeRow(
+            `Lần ${startNumber + 4}`,
+            "Sau mốc bắt đầu 180 ngày",
+            addDays(startDate, 180),
+            "15%",
+            "Thanh toán giá trị xây dựng gồm VAT",
+            { construction: base * 0.15 },
+          ),
+          makeRow(
+            `Lần ${startNumber + 5}`,
+            "Theo thông báo bàn giao của Chủ đầu tư",
+            null,
+            "25% + KPBT + VAT 5%",
+            "Thanh toán đợt cuối phần xây dựng",
+            {
+              construction:
+                base * 0.25 +
+                input.maintenanceFee +
+                input.constructionVat * 0.05,
+            },
+          ),
+        ];
+      }
+
+      function calculatePlan(input, plan) {
+        const paymentDiscount = input.landBefore * plan.rate;
+        const blnhDiscount = input.blnh
+          ? (input.landBefore - paymentDiscount) * BLNH_RATE
+          : 0;
+        const landVinDiscount = input.vinRate
+          ? (input.landBefore - paymentDiscount - blnhDiscount) * input.vinRate
+          : 0;
+        const constructionVinDiscount = input.vinRate
+          ? input.constructionBefore * input.vinRate
+          : 0;
+
+        // Theo đúng công thức Excel: ưu đãi VinClub của phần xây dựng được cộng vào
+        // tổng ưu đãi và khấu trừ tại phần giá trị đất.
+        const totalDiscount =
+          paymentDiscount +
+          blnhDiscount +
+          landVinDiscount +
+          constructionVinDiscount;
+
+        const landAfter = input.landBefore - totalDiscount;
+        const landVatAfter =
+          VAT_RATE * (landAfter - input.landArea * VAT_DEDUCT_UNIT);
+        const landInclVatAfter = landAfter + landVatAfter;
+        const totalAfter = landInclVatAfter + input.constructionTotal;
+        const vinPoints =
+          (landInclVatAfter + input.constructionInclVat) * input.vinRate;
+
+        const deposit = DEPOSIT_AMOUNT;
+        const payment10Date = addDays(input.depositDate, 10);
+        const contractDate = input.contractDate;
+        const payment10 = input.landBefore * 0.1 - deposit;
+        const contractVatPayment = input.landVatOriginal * 0.1;
+        const guarantee = landAfter * 0.05;
+        let rows = [];
+
+        rows.push(
+          makeRow(
+            "Lần 1",
+            "Ký thỏa thuận ký quỹ / đặt cọc",
+            input.depositDate,
+            "Đặt cọc",
+            "Cấn trừ vào các đợt thanh toán tiếp theo",
+            { customer: deposit },
+          ),
+          makeRow(
+            "Lần 2",
+            "10 ngày kể từ ngày ký thỏa thuận ký quỹ",
+            payment10Date,
+            "10% giá bán chưa VAT",
+            "Thanh toán theo thỏa thuận ký quỹ",
+            { customer: payment10 },
+          ),
+          makeRow(
+            "Lần 3",
+            "Ký hợp đồng mua bán dự kiến",
+            contractDate,
+            "VAT của 10%",
+            "Thanh toán phần VAT theo công thức bảng mẫu",
+            { customer: contractVatPayment },
+          ),
+          makeRow(
+            "",
+            "Khoản đảm bảo thực hiện HĐMB",
+            null,
+            "5%",
+            "Theo giá trị đất và thương mại trước VAT sau chính sách",
+            { customer: guarantee },
+          ),
+        );
+
+        if (plan.type === "standard") {
+          const payment15Adjusted =
+            landInclVatAfter * 0.15 -
+            (deposit + payment10 + contractVatPayment - landInclVatAfter * 0.1);
+
+          rows.push(
+            makeRow(
+              "Lần 4",
+              "T + 15 ngày",
+              addDays(contractDate, 15),
+              "15%",
+              "Thanh toán giá trị quyền sử dụng đất và thương mại gồm VAT",
+              { customer: payment15Adjusted },
+            ),
+            makeRow(
+              "Lần 5",
+              "T + 60 ngày",
+              addDays(contractDate, 60),
+              "15%",
+              "Thanh toán giá trị quyền sử dụng đất và thương mại gồm VAT",
+              { customer: landInclVatAfter * 0.15 },
+            ),
+            makeRow(
+              "Lần 6",
+              "T + 120 ngày",
+              addDays(contractDate, 120),
+              "15%",
+              "Thanh toán giá trị quyền sử dụng đất và thương mại gồm VAT",
+              { customer: landInclVatAfter * 0.15 },
+            ),
+            makeRow(
+              "Lần 7",
+              "T + 180 ngày",
+              addDays(contractDate, 180),
+              "15%",
+              "Thanh toán giá trị quyền sử dụng đất và thương mại gồm VAT",
+              { customer: landInclVatAfter * 0.15 },
+            ),
+            makeRow(
+              "Lần 8",
+              "Theo thông báo bàn giao nhà ở",
+              null,
+              "25% + VAT 5%",
+              "Thanh toán đợt cuối phần đất và thương mại",
+              { customer: landInclVatAfter * 0.25 + landVatAfter * 0.05 },
+            ),
+          );
+
+          rows = rows.concat(
+            constructionSchedule(input, addDays(contractDate, 540), 10),
+          );
+        } else if (plan.type === "early") {
+          const payment85Adjusted =
+            landInclVatAfter * 0.85 -
+            (deposit + payment10 + contractVatPayment - landInclVatAfter * 0.1);
+
+          rows.push(
+            makeRow(
+              "Lần 4",
+              "T + 30 ngày",
+              addDays(contractDate, 30),
+              "85%",
+              "Thanh toán sớm phần còn lại của giá trị đất và thương mại",
+              { customer: payment85Adjusted },
+            ),
+          );
+
+          rows = rows.concat(
+            constructionSchedule(input, addDays(contractDate, 540), 10),
+          );
+          rows.push(
+            makeRow(
+              "",
+              "VAT 5% khi làm thủ tục cấp giấy chứng nhận",
+              null,
+              "VAT 5%",
+              "Theo thông báo của Chủ đầu tư / cơ quan nhà nước",
+              { customer: landVatAfter * 0.05 },
+            ),
+          );
+        } else {
+          const payment15Adjusted =
+            landInclVatAfter * 0.15 -
+            (deposit + payment10 + contractVatPayment - landInclVatAfter * 0.1);
+
+          rows.push(
+            makeRow(
+              "Lần 4",
+              "T + 14 ngày",
+              addDays(contractDate, 14),
+              "15%",
+              "Khách hàng thanh toán thêm phần vốn tự có",
+              { customer: payment15Adjusted },
+            ),
+            makeRow(
+              "Lần 5",
+              "T + 15 ngày",
+              addDays(contractDate, 15),
+              "70%",
+              "Ngân hàng giải ngân phần giá trị đất và thương mại gồm VAT",
+              { bank: landInclVatAfter * 0.7 },
+            ),
+          );
+
+          const constructionBaseDate =
+            plan.key === "loan18" || plan.key === "loan24"
+              ? addDays(payment10Date, 540)
+              : addDays(contractDate, 540);
+
+          rows = rows.concat(
+            constructionSchedule(input, constructionBaseDate, 7),
+          );
+          rows.push(
+            makeRow(
+              "",
+              "VAT 5% khi làm thủ tục cấp giấy chứng nhận",
+              null,
+              "VAT 5%",
+              "Theo thông báo của Chủ đầu tư / cơ quan nhà nước",
+              { customer: landVatAfter * 0.05 },
+            ),
+          );
+        }
+
+        const totals = rows.reduce(
+          (sum, row) => {
+            sum.customer += row.customer;
+            sum.bank += row.bank;
+            sum.construction += row.construction;
+            sum.total += row.total;
+            return sum;
+          },
+          { customer: 0, bank: 0, construction: 0, total: 0 },
+        );
+
+        return {
+          ...plan,
+          paymentDiscount,
+          blnhDiscount,
+          landVinDiscount,
+          constructionVinDiscount,
+          totalDiscount,
+          landAfter,
+          landVatAfter,
+          landInclVatAfter,
+          totalAfter,
+          vinPoints,
+          rows,
+          totals,
+        };
+      }
+
+      function allPlans(input) {
+        return PLANS.map((plan) => calculatePlan(input, plan));
+      }
+
+      function comparisonRows(input) {
+        const plans = allPlans(input);
+        const standardTotal = plans.find(
+          (plan) => plan.key === "standard",
+        ).totalAfter;
+        return plans.map((plan) => ({
+          ...plan,
+          difference: plan.totalAfter - standardTotal,
+          customerPay: plan.totals.customer + plan.totals.construction,
+        }));
+      }
+
+      function renderComparison(input) {
+        const rows = comparisonRows(input)
+          .map((plan) => {
+            const differenceText =
+              plan.difference === 0
+                ? "—"
+                : `${plan.difference < 0 ? "Tiết kiệm " : "Tăng "}${money(Math.abs(plan.difference))}`;
+            return `<tr>
+              <td>${escapeHtml(plan.label)}</td>
+              <td>${pct(plan.rate)}</td>
+              <td class="money">${money(input.totalOriginal)}</td>
+              <td class="money good">${money(plan.totalAfter)}</td>
+              <td class="money">${money(plan.customerPay)}</td>
+              <td class="money">${plan.totals.bank ? money(plan.totals.bank) : "—"}</td>
+              <td class="money ${plan.difference < 0 ? "good" : plan.difference > 0 ? "bad" : ""}">${differenceText}</td>
+            </tr>`;
+          })
+          .join("");
+
+        return `<div class="card tableCard">
+          <h4>So sánh nhanh 5 phương án thanh toán</h4>
+          <p>Tổng giá trị được tính theo đúng các nhóm công thức trong 3 sheet chính của bảng Excel.</p>
+          <div class="tableWrap">
+            <table>
+              <thead><tr>
+                <th>Phương án</th>
+                <th>Ưu đãi PTTT</th>
+                <th class="money">Giá trước chính sách</th>
+                <th class="money">Tổng tạm tính</th>
+                <th class="money">Khách hàng thanh toán</th>
+                <th class="money">Ngân hàng giải ngân</th>
+                <th class="money">So với chuẩn</th>
+              </tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>`;
+      }
+
+      function renderProductInfo(input) {
+        return `<div class="card tableCard">
+          <h4>Thông tin sản phẩm</h4>
+          <div class="tableWrap">
+            <table>
+              <tbody>
+                <tr>
+                  <th>Mã sản phẩm</th><td>${escapeHtml(input.unitCode)}</td>
+                  <th>Loại sản phẩm</th><td>${escapeHtml(input.productType)}</td>
+                </tr>
+                <tr>
+                  <th>Diện tích đất</th><td>${numFmt.format(input.landArea)} m²</td>
+                  <th>Tổng diện tích sàn xây dựng</th><td>${numFmt.format(input.buildArea)} m²</td>
+                </tr>
+                <tr>
+                  <th>Giá bán chưa VAT & KPBT</th><td class="money">${money(input.grossBefore)}</td>
+                  <th>Kinh phí bảo trì</th><td class="money">${money(input.maintenanceFee)}</td>
+                </tr>
+                <tr>
+                  <th>Giá trị đất chưa VAT</th><td class="money">${money(input.landBefore)}</td>
+                  <th>Giá trị xây dựng chưa VAT</th><td class="money">${money(input.constructionBefore)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+      }
+
+      function renderDetails(input, plan) {
+        const details = [
+          ["Giá bán chưa gồm VAT & KPBT", input.grossBefore],
+          ["VAT ban đầu", input.totalVatOriginal],
+          ["Kinh phí bảo trì", input.maintenanceFee],
+          ["Tổng giá trị trước chính sách", input.totalOriginal],
+          ["Giá trị đất & thương mại chưa VAT", input.landBefore],
+          ["Giá trị xây dựng chưa VAT", input.constructionBefore],
+          ["Ưu đãi phương thức thanh toán", -plan.paymentDiscount],
+          ["Chiết khấu từ chối bảo lãnh ngân hàng", -plan.blnhDiscount],
+          ["Ưu đãi VinClub phần đất", -plan.landVinDiscount],
+          ["Ưu đãi VinClub phần xây dựng", -plan.constructionVinDiscount],
+          ["Tổng giá trị ưu đãi", -plan.totalDiscount],
+          ["Giá trị đất chưa VAT sau chính sách", plan.landAfter],
+          ["VAT phần đất sau chính sách", plan.landVatAfter],
+          ["Giá trị đất gồm VAT sau chính sách", plan.landInclVatAfter],
+          ["Giá trị xây dựng gồm VAT & KPBT", input.constructionTotal],
+          ["Tổng giá trị sản phẩm", plan.totalAfter],
+        ];
+
+        const rows = details
+          .map(
+            ([label, value]) => `<tr>
+            <td>${escapeHtml(label)}</td>
+            <td class="money ${value < 0 ? "bad" : "good"}">${money(value)}</td>
+          </tr>`,
+          )
+          .join("");
+
+        return `<div class="card tableCard">
+          <div class="groupTitle">
+            <div>
+              <h3>${escapeHtml(plan.label)}</h3>
+              <span>Ưu đãi PTTT: ${pct(plan.rate)} · VinClub: ${escapeHtml(input.vinLabel)} · Từ chối bảo lãnh: ${input.blnh ? "Có" : "Không"}</span>
+            </div>
+            <span class="sectionBadge">${money(plan.totalAfter)}</span>
+          </div>
+          <h4>Giá trị và chính sách áp dụng</h4>
+          <div class="tableWrap">
+            <table>
+              <thead><tr><th>Khoản mục</th><th class="money">Giá trị</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>`;
+      }
+
+      function renderSchedule(plan) {
+        const rows = plan.rows
+          .map(
+            (row) => `<tr>
+            <td>${escapeHtml(row.phase)}</td>
+            <td>${escapeHtml(row.milestone)}</td>
+            <td>${dateStr(row.date)}</td>
+            <td>${escapeHtml(row.rate)}</td>
+            <td>${escapeHtml(row.description)}</td>
+            <td class="money">${row.customer ? money(row.customer) : "—"}</td>
+            <td class="money">${row.bank ? money(row.bank) : "—"}</td>
+            <td class="money">${row.construction ? money(row.construction) : "—"}</td>
+            <td class="money good">${money(row.total)}</td>
+          </tr>`,
+          )
+          .join("");
+
+        return `<div class="card tableCard">
+          <h4>Lịch thanh toán chi tiết</h4>
+          <div class="tableWrap">
+            <table>
+              <thead><tr>
+                <th>Đợt</th>
+                <th>Thời điểm thanh toán</th>
+                <th>Ngày dự kiến</th>
+                <th>Tỷ lệ</th>
+                <th>Nội dung thanh toán</th>
+                <th class="money">Khách hàng / đất</th>
+                <th class="money">Ngân hàng</th>
+                <th class="money">Phần xây dựng</th>
+                <th class="money">Tổng cộng</th>
+              </tr></thead>
+              <tbody>
+                ${rows}
+                <tr>
+                  <th colspan="5">Tổng cộng</th>
+                  <th class="money">${money(plan.totals.customer)}</th>
+                  <th class="money">${plan.totals.bank ? money(plan.totals.bank) : "—"}</th>
+                  <th class="money">${money(plan.totals.construction)}</th>
+                  <th class="money good">${money(plan.totals.total)}</th>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+      }
+
+      function updateTabs() {
+        $("tabs").innerHTML = PLANS.map(
+          (plan) => `
+          <button class="tab ${plan.key === activePlan ? "active" : ""}" data-plan="${plan.key}" type="button">
+            ${escapeHtml(plan.short)}
+          </button>
+        `,
+        ).join("");
+
+        $("tabs")
+          .querySelectorAll(".tab")
+          .forEach((button) => {
+            button.addEventListener("click", () => {
+              activePlan = button.dataset.plan;
+              updateTabs();
+              updateUI();
+            });
+          });
+      }
+
+      function updateUI() {
+        const input = inputData();
+        const error = validationMessage(input);
+        $("miniCode").textContent = input.unitCode;
+        $("inputError").textContent = error;
+        $("inputError").style.display = error ? "block" : "none";
+
+        if (error) {
+          ["kpiBefore", "kpiAfter", "kpiBest", "kpiDiff"].forEach((id) => {
+            $(id).textContent = "—";
+          });
+          $("sheetContainer").innerHTML = `<div class="card tableCard">
+            <h4>Vui lòng nhập dữ liệu</h4>
+            <p>${escapeHtml(error)}</p>
+          </div>`;
+          return;
+        }
+
+        const plans = comparisonRows(input);
+        const current =
+          plans.find((plan) => plan.key === activePlan) || plans[0];
+        const best = plans.reduce(
+          (lowest, plan) =>
+            plan.totalAfter < lowest.totalAfter ? plan : lowest,
+          plans[0],
+        );
+        const standard = plans.find((plan) => plan.key === "standard");
+        const saving = standard.totalAfter - best.totalAfter;
+
+        $("kpiBefore").textContent = money(input.totalOriginal);
+        $("kpiAfter").textContent = money(current.totalAfter);
+        $("kpiBest").textContent = best.label;
+        $("kpiDiff").textContent = saving > 0 ? money(saving) : "—";
+
+        $("sheetContainer").innerHTML = [
+          renderComparison(input),
+          renderProductInfo(input),
+          renderDetails(input, current),
+          renderSchedule(current),
+        ].join("");
+      }
+
+      function openLeadModal() {
+        const error = validationMessage(inputData());
+        if (error) {
+          alert(error);
+          return;
+        }
+        $("leadError").style.display = "none";
+        $("leadError").textContent = "";
+        $("leadModal").classList.add("show");
+        $("leadModal").setAttribute("aria-hidden", "false");
+        setTimeout(() => $("leadName").focus(), 0);
+      }
+
+      function hideLeadModal() {
+        $("leadModal").classList.remove("show");
+        $("leadModal").setAttribute("aria-hidden", "true");
+      }
+
+      function getLeadData() {
+        return {
+          name: $("leadName").value.trim(),
+          phone: $("leadPhone").value.trim(),
+          email: $("leadEmail").value.trim(),
+          registeredAt: new Date().toLocaleString("vi-VN"),
+        };
+      }
+
+      function validEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim());
+      }
+
+      function validateLeadData(customer) {
+        if (!customer.name) return "Vui lòng nhập Họ & Tên.";
+        if (!customer.phone) return "Vui lòng nhập Số điện thoại.";
+        if (!validEmail(customer.email)) return "Vui lòng nhập Email hợp lệ.";
+        return "";
+      }
+
+      async function submitLeadForm(event) {
+        event.preventDefault();
+        const customer = getLeadData();
+        const error = validateLeadData(customer);
+        if (error) {
+          $("leadError").textContent = error;
+          $("leadError").style.display = "block";
+          return;
+        }
+
+        $("leadError").style.display = "none";
+        $("leadSubmitBtn").disabled = true;
+        $("leadSubmitBtn").textContent = "Đang gửi thông tin...";
+
+        try {
+          await sendLeadEmail(customer);
+          hideLeadModal();
+          exportPDF(customer);
+        } catch (errorObject) {
+          console.error("EmailJS error:", errorObject);
+          $("leadError").textContent =
+            "Không gửi được thông tin đăng ký. Vui lòng kiểm tra cấu hình EmailJS hoặc kết nối Internet." +
+            (errorObject?.text ? ` Chi tiết: ${errorObject.text}` : "");
+          $("leadError").style.display = "block";
+        } finally {
+          $("leadSubmitBtn").disabled = false;
+          $("leadSubmitBtn").textContent = "Đăng ký và xuất PDF";
+        }
+      }
+
+      function sendLeadEmail(customer) {
+        if (!window.emailjs) {
+          return Promise.reject(new Error("Chưa tải được thư viện EmailJS."));
+        }
+
+        const input = inputData();
+        const plans = comparisonRows(input);
+        const current =
+          plans.find((plan) => plan.key === activePlan) || plans[0];
+        const best = plans.reduce(
+          (lowest, plan) =>
+            plan.totalAfter < lowest.totalAfter ? plan : lowest,
+          plans[0],
+        );
+        const byKey = Object.fromEntries(plans.map((plan) => [plan.key, plan]));
+
+        const params = {
+          to_email: EMAIL_TO,
+          from_name: "BTCLAND VIETNAM",
+          customer_name: customer.name,
+          customer_phone: customer.phone,
+          customer_email: customer.email,
+          registered_at: customer.registeredAt,
+          pdf_customer_name: input.customer,
+          staff_name: input.staff,
+          staff_phone: input.phone,
+          project_name: "Vinhomes Saigon Park",
+          quote_type: "Phiếu tạm tính giá trị sản phẩm và tiến độ thanh toán",
+          unit_code: input.unitCode,
+          product_type: input.productType,
+          land_area: `${input.landArea} m²`,
+          build_area: `${input.buildArea} m²`,
+          gross_before: money(input.grossBefore),
+          maintenance_fee: money(input.maintenanceFee),
+          vinclub: input.vinLabel,
+          blnh: input.blnh ? "Có áp dụng 0,5%" : "Không áp dụng",
+          selected_plan: current.label,
+          selected_total: money(current.totalAfter),
+          best_plan: best.label,
+          best_total: money(best.totalAfter),
+          total_standard: money(byKey.standard.totalAfter),
+          total_early: money(byKey.early.totalAfter),
+          total_loan18: money(byKey.loan18.totalAfter),
+          total_loan24: money(byKey.loan24.totalAfter),
+          total_loan30: money(byKey.loan30.totalAfter),
+        };
+
+        return emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params);
+      }
+
+      function pdfText(text, options = {}) {
+        return {
+          text: String(text ?? ""),
+          fontSize: options.fontSize || 7.2,
+          bold: Boolean(options.bold),
+          color: options.color || "#153126",
+          alignment: options.alignment || "left",
+          margin: options.margin || [0, 0, 0, 0],
+        };
+      }
+
+      function pdfMoney(value, options = {}) {
+        return pdfText(money(value), {
+          ...options,
+          alignment: options.alignment || "right",
+        });
+      }
+
+      function pdfTitle(text) {
+        return { text, style: "subTitle", margin: [0, 8, 0, 3] };
+      }
+
+      function pdfTh(text) {
+        return {
+          text,
+          bold: true,
+          fillColor: "#e7f3ec",
+          color: "#143b2a",
+          fontSize: 7.1,
+        };
+      }
+
+      function makePdfTable(headers, body, widths, options = {}) {
+        return {
+          table: {
+            headerRows: headers.length ? 1 : 0,
+            keepWithHeaderRows: headers.length ? 1 : 0,
+            dontBreakRows: true,
+            widths,
+            body: headers.length ? [headers.map(pdfTh), ...body] : body,
+          },
+          layout: {
+            hLineColor: () => "#cfded4",
+            vLineColor: () => "#cfded4",
+            paddingTop: () => (options.compact ? 2.2 : 3),
+            paddingBottom: () => (options.compact ? 2.2 : 3),
+            paddingLeft: () => 3.2,
+            paddingRight: () => 3.2,
+          },
+          margin: [0, 4, 0, options.bottomMargin ?? 8],
+        };
+      }
+
+      function exportPDF(customer = null) {
+        const input = inputData();
+        const error = validationMessage(input);
+        if (error) {
+          alert(error);
+          return;
+        }
+
+        const plans = comparisonRows(input);
+        const standard = plans.find((plan) => plan.key === "standard");
+        const now = new Date().toLocaleString("vi-VN");
+
+        const compareRows = plans.map((plan) => [
+          pdfText(plan.label, { bold: true }),
+          pdfText(pct(plan.rate)),
+          pdfMoney(input.totalOriginal),
+          pdfMoney(plan.totalAfter, { bold: true, color: "#0a4d31" }),
+          pdfMoney(plan.customerPay),
+          pdfText(plan.totals.bank ? money(plan.totals.bank) : "—", {
+            alignment: "right",
+          }),
+          pdfText(
+            plan.difference === 0
+              ? "—"
+              : `${plan.difference < 0 ? "Tiết kiệm " : "Tăng "}${money(Math.abs(plan.difference))}`,
+            {
+              bold: plan.difference !== 0,
+              color:
+                plan.difference < 0
+                  ? "#0a4d31"
+                  : plan.difference > 0
+                    ? "#b42318"
+                    : "#61736a",
+            },
+          ),
+        ]);
+
+        const content = [
+          {
+            text: "BTCLAND VIETNAM · Phiếu tạm tính Vinhomes Saigon Park",
+            style: "title",
+          },
+          { text: `Ngày xuất: ${now}`, style: "small" },
+          {
+            canvas: [
+              {
+                type: "line",
+                x1: 0,
+                y1: 0,
+                x2: 785,
+                y2: 0,
+                lineWidth: 1,
+                lineColor: "#0e6b42",
+              },
+            ],
+            margin: [0, 8, 0, 6],
+          },
+          {
+            text: "Phiếu tạm tính hỗ trợ Quý Anh/Chị tham khảo giá trị sản phẩm và tiến độ thanh toán dự kiến. Số liệu cần đối chiếu với chính sách bán hàng chính thức tại thời điểm giao dịch.",
+            style: "small",
+            margin: [0, 0, 0, 8],
+          },
+          {
+            table: {
+              widths: ["*"],
+              body: [
+                [
+                  {
+                    stack: [
+                      {
+                        text: `Chuyên viên tư vấn: ${input.staff}`,
+                        bold: true,
+                        fontSize: 10,
+                        color: "#0a4d31",
+                        margin: [0, 0, 0, 4],
+                      },
+                      {
+                        text: `Số điện thoại tư vấn: ${input.phone}`,
+                        bold: true,
+                        fontSize: 9,
+                        margin: [0, 0, 0, 4],
+                      },
+                      {
+                        text: `Kính gửi Quý Anh/Chị khách hàng ${input.customer}`,
+                        bold: true,
+                        fontSize: 10,
+                      },
+                    ],
+                    margin: [8, 6, 8, 6],
+                  },
+                ],
+              ],
+            },
+            layout: {
+              hLineWidth: () => 1.2,
+              vLineWidth: () => 1.2,
+              hLineColor: () => "#e11d48",
+              vLineColor: () => "#e11d48",
+            },
+            margin: [0, 8, 0, 10],
+          },
+        ];
+
+        if (customer) {
+          content.push(
+            pdfTitle("Thông tin khách hàng nhận phiếu"),
+            makePdfTable(
+              ["Họ & Tên", "Số điện thoại", "Email", "Thời điểm đăng ký"],
+              [
+                [
+                  pdfText(customer.name),
+                  pdfText(customer.phone),
+                  pdfText(customer.email),
+                  pdfText(customer.registeredAt),
+                ],
+              ],
+              [150, 110, 220, "*"],
+              { compact: true },
+            ),
+          );
+        }
+
+        content.push(
+          pdfTitle("Thông tin sản phẩm"),
+          makePdfTable(
+            [],
+            [
+              [
+                pdfText("Mã sản phẩm", { bold: true }),
+                pdfText(input.unitCode),
+                pdfText("Loại sản phẩm", { bold: true }),
+                pdfText(input.productType),
+              ],
+              [
+                pdfText("Diện tích đất", { bold: true }),
+                pdfText(`${input.landArea} m²`),
+                pdfText("Tổng diện tích sàn xây dựng", { bold: true }),
+                pdfText(`${input.buildArea} m²`),
+              ],
+              [
+                pdfText("Giá bán chưa VAT & KPBT", { bold: true }),
+                pdfMoney(input.grossBefore),
+                pdfText("Kinh phí bảo trì", { bold: true }),
+                pdfMoney(input.maintenanceFee),
+              ],
+              [
+                pdfText("VinClub", { bold: true }),
+                pdfText(input.vinLabel),
+                pdfText("Từ chối bảo lãnh", { bold: true }),
+                pdfText(input.blnh ? "Có áp dụng 0,5%" : "Không áp dụng"),
+              ],
+            ],
+            [125, 180, 125, "*"],
+            { compact: true },
+          ),
+          pdfTitle("So sánh nhanh 5 phương án thanh toán"),
+          {
+            text: "Các phương án được tính từ 3 sheet: V70-30th, V70 18th - 24th và CHUẨN + SỚM.",
+            style: "small",
+            margin: [0, 0, 0, 5],
+          },
+          makePdfTable(
+            [
+              "Phương án",
+              "Ưu đãi PTTT",
+              "Giá trước chính sách",
+              "Tổng tạm tính",
+              "Khách hàng thanh toán",
+              "Ngân hàng giải ngân",
+              "So với chuẩn",
+            ],
+            compareRows,
+            [135, 55, 105, 105, 105, 95, "*"],
+            { compact: true },
+          ),
+        );
+
+        plans.forEach((plan, index) => {
+          const detailRows = [
+            ["Giá bán chưa gồm VAT & KPBT", input.grossBefore],
+            ["VAT ban đầu", input.totalVatOriginal],
+            ["Kinh phí bảo trì", input.maintenanceFee],
+            ["Tổng giá trị trước chính sách", input.totalOriginal],
+            ["Giá trị đất & thương mại chưa VAT", input.landBefore],
+            ["Giá trị xây dựng chưa VAT", input.constructionBefore],
+            ["Ưu đãi phương thức thanh toán", -plan.paymentDiscount],
+            ["Chiết khấu từ chối bảo lãnh ngân hàng", -plan.blnhDiscount],
+            ["Ưu đãi VinClub phần đất", -plan.landVinDiscount],
+            ["Ưu đãi VinClub phần xây dựng", -plan.constructionVinDiscount],
+            ["Tổng giá trị ưu đãi", -plan.totalDiscount],
+            ["Giá trị đất chưa VAT sau chính sách", plan.landAfter],
+            ["VAT phần đất sau chính sách", plan.landVatAfter],
+            ["Giá trị đất gồm VAT sau chính sách", plan.landInclVatAfter],
+            ["Giá trị xây dựng gồm VAT & KPBT", input.constructionTotal],
+            ["Tổng giá trị sản phẩm", plan.totalAfter],
+          ];
+
+          content.push(
+            {
+              text: `Phương án ${index + 1}: ${plan.label}`,
+              style: "groupTitle",
+              pageBreak: "before",
+            },
+            {
+              text: `Ưu đãi PTTT: ${pct(plan.rate)} · VinClub: ${input.vinLabel} · Từ chối bảo lãnh: ${input.blnh ? "Có" : "Không"}`,
+              style: "small",
+              margin: [0, 0, 0, 5],
+            },
+            pdfTitle("Giá trị và chính sách áp dụng"),
+            makePdfTable(
+              ["Khoản mục", "Giá trị"],
+              detailRows.map(([label, value]) => [
+                pdfText(label),
+                pdfMoney(value, { color: value < 0 ? "#b42318" : "#153126" }),
+              ]),
+              [320, "*"],
+              { compact: true },
+            ),
+            pdfTitle("Lịch thanh toán chi tiết"),
+            makePdfTable(
+              [
+                "Đợt",
+                "Thời điểm thanh toán",
+                "Ngày dự kiến",
+                "Tỷ lệ",
+                "Nội dung",
+                "Khách hàng / đất",
+                "Ngân hàng",
+                "Phần xây dựng",
+                "Tổng cộng",
+              ],
+              plan.rows
+                .map((row) => [
+                  pdfText(row.phase),
+                  pdfText(row.milestone),
+                  pdfText(dateStr(row.date)),
+                  pdfText(row.rate),
+                  pdfText(row.description, { fontSize: 6.6 }),
+                  pdfText(row.customer ? money(row.customer) : "—", {
+                    alignment: "right",
+                  }),
+                  pdfText(row.bank ? money(row.bank) : "—", {
+                    alignment: "right",
+                  }),
+                  pdfText(row.construction ? money(row.construction) : "—", {
+                    alignment: "right",
+                  }),
+                  pdfMoney(row.total, { bold: true, color: "#0a4d31" }),
+                ])
+                .concat([
+                  [
+                    pdfText("Tổng", { bold: true }),
+                    pdfText("Tổng cộng theo phương án", { bold: true }),
+                    pdfText(""),
+                    pdfText(""),
+                    pdfText(""),
+                    pdfMoney(plan.totals.customer, { bold: true }),
+                    pdfText(plan.totals.bank ? money(plan.totals.bank) : "—", {
+                      alignment: "right",
+                      bold: true,
+                    }),
+                    pdfMoney(plan.totals.construction, { bold: true }),
+                    pdfMoney(plan.totals.total, {
+                      bold: true,
+                      color: "#0a4d31",
+                    }),
+                  ],
+                ]),
+              [34, 118, 57, 52, 145, 82, 78, 82, "*"],
+              { compact: true, bottomMargin: 6 },
+            ),
+          );
+        });
+
+        content.push(
+          pdfTitle("Lưu ý dành cho khách hàng"),
+          makePdfTable(
+            ["Nội dung", "Diễn giải"],
+            [
+              [
+                pdfText("Mục đích của phiếu", { bold: true }),
+                pdfText(
+                  "Phiếu này hỗ trợ Quý Anh/Chị tham khảo giá trị sản phẩm và tiến độ thanh toán dự kiến.",
+                ),
+              ],
+              [
+                pdfText("Nguồn tính toán", { bold: true }),
+                pdfText(
+                  "Công thức được mô phỏng theo các sheet V70-30th, V70 18th - 24th, CHUẨN + SỚM và dữ liệu nhập theo sheet NHẬP LIỆU.",
+                ),
+              ],
+              [
+                pdfText("Chính sách bán hàng", { bold: true }),
+                pdfText(
+                  "Các ưu đãi, lịch thanh toán và thời điểm thanh toán cần xác nhận lại theo chính sách bán hàng chính thức tại thời điểm giao dịch.",
+                ),
+              ],
+              [
+                pdfText("Không phải cam kết", { bold: true }),
+                pdfText(
+                  "Phiếu tạm tính không thay thế hợp đồng, phụ lục, thông báo thanh toán hoặc văn bản pháp lý từ Chủ đầu tư.",
+                ),
+              ],
+            ],
+            [165, "*"],
+            { compact: true },
+          ),
+        );
+
+        const doc = {
+          pageSize: "A4",
+          pageOrientation: "landscape",
+          pageMargins: [24, 22, 24, 28],
+          defaultStyle: { font: "Roboto", fontSize: 7.2, color: "#153126" },
+          styles: {
+            title: { fontSize: 15, bold: true, color: "#0a4d31" },
+            groupTitle: { fontSize: 13, bold: true, color: "#0a4d31" },
+            subTitle: { fontSize: 10.2, bold: true, color: "#0a4d31" },
+            small: { fontSize: 7.4, color: "#61736a" },
+          },
+          content,
+          footer: (currentPage, pageCount) => ({
+            text: `BTCLAND VIETNAM · Vinhomes Saigon Park · Trang ${currentPage}/${pageCount}`,
+            alignment: "center",
+            fontSize: 7,
+            color: "#61736a",
+          }),
+        };
+
+        const fileName = `Phieu_tam_tinh_Vinhomes_Saigon_Park_${fileSafeName(input.unitCode)}_${new Date().toLocaleDateString("vi-VN").replaceAll("/", "-")}.pdf`;
+        pdfMake.createPdf(doc).download(fileName);
+      }
+
+      function resetForm() {
+        [
+          "customerName",
+          "staffName",
+          "staffPhone",
+          "unitCode",
+          "productType",
+          "landArea",
+          "buildArea",
+          "grossBefore",
+          "maintenanceFee",
+          "depositDate",
+          "contractDate",
+          "leadName",
+          "leadPhone",
+          "leadEmail",
+        ].forEach((id) => {
+          $(id).value = "";
+        });
+        $("vinclub").value = "none";
+        $("blnh").value = "yes";
+        activePlan = "standard";
+        updateTabs();
+        updateUI();
+      }
+
+      function init() {
+        document.querySelectorAll(".moneyInput").forEach((element) => {
+          element.addEventListener("input", () => {
+            formatMoneyInput(element);
+            updateUI();
+          });
+        });
+
+        [
+          "customerName",
+          "staffName",
+          "staffPhone",
+          "unitCode",
+          "productType",
+          "vinclub",
+          "blnh",
+          "landArea",
+          "buildArea",
+          "depositDate",
+          "contractDate",
+        ].forEach((id) => $(id).addEventListener("input", updateUI));
+
+        $("topPdfBtn").addEventListener("click", openLeadModal);
+        $("sidePdfBtn").addEventListener("click", openLeadModal);
+        $("resetBtn").addEventListener("click", resetForm);
+        $("closeLeadModal").addEventListener("click", hideLeadModal);
+        $("cancelLeadModal").addEventListener("click", hideLeadModal);
+        $("leadModal")
+          .querySelector(".modalBackdrop")
+          .addEventListener("click", hideLeadModal);
+        $("leadForm").addEventListener("submit", submitLeadForm);
+
+        document.addEventListener("keydown", (event) => {
+          if (
+            event.key === "Escape" &&
+            $("leadModal").classList.contains("show")
+          ) {
+            hideLeadModal();
+          }
+        });
+
+        updateTabs();
+        updateUI();
+      }
+
+      init();
+    </script>
+  </body>
+</html>
